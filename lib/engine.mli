@@ -121,7 +121,8 @@ type ret =
    failure * [ `Response of string ]) result
 
 (** [handle_tls state buffer] is [ret], depending on incoming [state]
-    and [buffer], the result is the appropriate {!ret} *)
+    and [buffer], the result is the appropriate {!ret}. The returned state may
+    keep a reference to [buffer], which must not be mutated afterwards. *)
 val handle_tls           : state -> string -> ret
 
 (** [handshake_in_progrss state] is a predicate which indicates whether there
